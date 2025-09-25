@@ -1,0 +1,10 @@
+.event-card {
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 1rem;
+    margin: 1rem 0;
+    box-shadow: 2px 2px 8px #eee;
+}
+.event-card button {
+    margin-right: 0.5rem;
+}

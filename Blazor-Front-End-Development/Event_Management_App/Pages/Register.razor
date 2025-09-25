@@ -1,0 +1,46 @@
+@page "/register/{eventId:int}"
+@using Microsoft.AspNetCore.Components.Forms
+@inject EventService EventService
+@inject NavigationManager NavigationManager
+
+<EditForm Model="@registration" OnValidSubmit="HandleValidSubmit">
+    <DataAnnotationsValidator />
+    <ValidationSummary />
+    <div>
+        <label>Name:</label>
+        <InputText @bind-Value="registration.Name" />
+        <ValidationMessage For="@(() => registration.Name)" />
+    </div>
+    <div>
+        <label>Email:</label>
+        <InputText @bind-Value="registration.Email" />
+        <ValidationMessage For="@(() => registration.Email)" />
+    </div>
+    <div>
+        <label>Phone:</label>
+        <InputText @bind-Value="registration.Phone" />
+        <ValidationMessage For="@(() => registration.Phone)" />
+    </div>
+    <div>
+        <InputCheckbox @bind-Value="registration.AcceptTerms" />
+        <label>Accept Terms</label>
+        <ValidationMessage For="@(() => registration.AcceptTerms)" />
+    </div>
+    <button type="submit">Register</button>
+</EditForm>
+
+@code {
+    [Parameter] public int eventId { get; set; }
+    private RegistrationModel registration = new();
+
+    protected override void OnInitialized()
+    {
+        registration.EventId = eventId;
+    }
+
+    private void HandleValidSubmit()
+    {
+        EventService.Register(eventId, registration);
+        NavigationManager.NavigateTo("/attendance");
+    }
+}

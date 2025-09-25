@@ -1,0 +1,8 @@
+@page "/events"
+@inject EventService EventService
+
+<h2>Events</h2>
+@foreach (var evt in EventService.GetEvents())
+{
+    <EventCard Event="evt" @key="evt.Id" />
+}

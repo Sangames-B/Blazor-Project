@@ -1,0 +1,18 @@
+@page "/attendance"
+@inject EventService EventService
+
+<h2>Attendance</h2>
+@foreach (var evt in EventService.GetEvents())
+{
+    <h3>@evt.EventTitle</h3>
+    <div>
+        <progress value="@EventService.GetRegistrations(evt.Id).Count()" max="@evt.Capacity"></progress>
+        @($"{EventService.GetRegistrations(evt.Id).Count()} / {evt.Capacity}")
+    </div>
+    <ul>
+        @foreach (var reg in EventService.GetRegistrations(evt.Id))
+        {
+            <li>@reg.Name (@reg.Email)</li>
+        }
+    </ul>
+}

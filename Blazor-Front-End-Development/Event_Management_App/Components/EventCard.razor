@@ -1,0 +1,19 @@
+@using System.Globalization
+@inject NavigationManager NavigationManager
+
+<div class="event-card">
+    <h3>@Event.EventTitle</h3>
+    <p><b>Date:</b> @Event.Date.ToString("d", CultureInfo.CurrentCulture)</p>
+    <p><b>Location:</b> @Event.Location</p>
+    <p>@Event.Description</p>
+    <p><b>Capacity:</b> @Event.Capacity</p>
+    <button @onclick="Register">Register</button>
+    <button @onclick="ViewDetails">View Details</button>
+</div>
+
+@code {
+    [Parameter] public EventModel Event { get; set; }
+
+    private void Register() => NavigationManager.NavigateTo($"/register/{Event.Id}");
+    private void ViewDetails() => NavigationManager.NavigateTo($"/events/{Event.Id}");
+}
